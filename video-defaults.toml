@@ -1,0 +1,15 @@
+# The house sounds and levels of the video sets (video/), used by make-videos.py
+# for every score; a score's NAME.toml changes them where it says so. How they
+# were chosen: "The video set" in tools/README.md.
+
+# the whole-score video: every voice on this piano, at this mixer level (dB)
+piano = "Arachno-SoundFont-1.0:Grand Piano"
+whole_db = 0.1
+
+# a voice's video: the voice on its instrument at db, the others on the piano at
+# piano_db; a voice with another name takes one of these with like = "bass"
+[voices]
+soprano = { instrument = "SGM-V2.01:Flute", db = 4.0, piano_db = 7.1 }
+alto = { instrument = "SGM-V2.01:Oboe", db = 3.5, piano_db = 6.9 }
+tenor = { instrument = "SGM-V2.01:Clarinet", db = 2.2, piano_db = 8.6 }
+bass = { instrument = "SGM-V2.01:Cello", db = 2.7, piano_db = 4.4 }
