@@ -147,11 +147,11 @@ again from MuseScore itself: open the copy, File > Export > Video, with
 are in [WORKFLOW.md](WORKFLOW.md) under "MuseScore command line".
 
 ```sh
-tools/score-reflow.py --out-dir /tmp/video bogoroditse_dievo_arkhangelsky.mscz   # 1080p
-tools/score-video.py /tmp/video/bogoroditse_dievo_arkhangelsky.mscz              # 24 fps
-tools/score-reflow.py --out-dir /tmp/video --resolution 720p bogoroditse_dievo_arkhangelsky.mscz
-tools/score-video.py --resolution 720p --fps 30 /tmp/video/bogoroditse_dievo_arkhangelsky.mscz
-tools/video-audio.py --audio-dir . /tmp/video/bogoroditse_dievo_arkhangelsky.mscz   # own audio, 320 kbps
+tools/score-reflow.py --out-dir /tmp/video cheruvimskaya_kastorskij.mscz   # 1080p
+tools/score-video.py /tmp/video/cheruvimskaya_kastorskij.mscz              # 24 fps
+tools/score-reflow.py --out-dir /tmp/video --resolution 720p cheruvimskaya_kastorskij.mscz
+tools/score-video.py --resolution 720p --fps 30 /tmp/video/cheruvimskaya_kastorskij.mscz
+tools/video-audio.py --audio-dir . /tmp/video/cheruvimskaya_kastorskij.mscz   # own audio, 320 kbps
 tools/score-reflow.py --out-dir /tmp/video --staff-scale 0.7 bwv4.8_tenor.mscz
 ```
 
@@ -397,7 +397,7 @@ voice note by note (pitch with spelling, duration and dots, measure), the
 number of measures, the length of every measure and every slur.
 
 ```sh
-tools/check-pdf-notes.py bogoroditse_dievo_arkhangelsky.mscz bogoroditse_dievo_arkhangelsky.pdf
+tools/check-pdf-notes.py cheruvimskaya_kastorskij.mscz cheruvimskaya_kastorskij.pdf
 # several pairs at once
 tools/check-pdf-notes.py $(for s in A B C; do echo $s.mscz $s.pdf; done)
 ```
@@ -447,7 +447,7 @@ and Men become Soprano, Alto, Tenor and Bass. It writes a new `.ly` and
 leaves the original alone.
 
 ```sh
-tools/voice-explode-ly.py bogoroditse_dievo_arkhangelsky.ly /tmp/arkhangelsky_satb.ly
+tools/voice-explode-ly.py cheruvimskaya_kastorskij.ly /tmp/kastorskij_satb.ly
 tools/voice-explode-ly.py --single-lyrics --names "S,A,T,B" in.ly out.ly
 ```
 
@@ -478,10 +478,10 @@ a part (instrument) of its own, so it has its own mixer channel, e.g. for
 a video in which one voice stands out.
 
 ```sh
-tools/voice-explode-mscz.py bogoroditse_dievo_arkhangelsky.mscz /tmp/arkhangelsky_satb.mscz
-tools/voice-explode-mscz.py --spotlight alto bogoroditse_dievo_arkhangelsky.mscz /tmp/arkhangelsky_alto.mscz
-tools/score-reflow.py --out-dir /tmp/video /tmp/arkhangelsky_alto.mscz
-tools/score-video.py /tmp/video/arkhangelsky_alto.mscz
+tools/voice-explode-mscz.py cheruvimskaya_kastorskij.mscz /tmp/kastorskij_satb.mscz
+tools/voice-explode-mscz.py --spotlight alto cheruvimskaya_kastorskij.mscz /tmp/kastorskij_alto.mscz
+tools/score-reflow.py --out-dir /tmp/video /tmp/kastorskij_alto.mscz
+tools/score-video.py /tmp/video/kastorskij_alto.mscz
 ```
 
 Voice 1's staff keeps the title frame, line breaks, voltas and repeat
@@ -704,7 +704,7 @@ a spotlighted video, whose sound comes from `voice-explode-mscz.py` (see
 above).
 
 ```sh
-tools/voice-color-mscz.py --voice alto bogoroditse_dievo_arkhangelsky.mscz /tmp/arkhangelsky_alto.mscz
+tools/voice-color-mscz.py --voice alto cheruvimskaya_kastorskij.mscz /tmp/kastorskij_alto.mscz
 tools/voice-color-mscz.py --voice tenor --color blue cheruvimskaya_kastorskij.mscz /tmp/kastorskij_tenor.mscz
 ```
 
@@ -823,8 +823,8 @@ whole choir (`NAME.mp3`) and one per voice in which that voice stands out
 (`NAME_soprano.mp3`, `_alto`, `_tenor`, `_bass`). All voices are Choir Aahs.
 
 ```sh
-tools/practice-mp3.py bogoroditse_dievo_arkhangelsky cheruvimskaya_kastorskij
-tools/practice-mp3.py --tempo 100 --background 0.4 bogoroditse_dievo_arkhangelsky
+tools/practice-mp3.py cheruvimskaya_kastorskij nebo_i_zemlya_allemanov
+tools/practice-mp3.py --tempo 100 --background 0.4 cheruvimskaya_kastorskij
 ```
 
 The instruments can differ too, e.g. a flute for the voice that stands out
@@ -837,7 +837,7 @@ change with the instruments, so give each set its own `--out-dir`:
 ```sh
 tools/practice-mp3.py --instrument "acoustic grand" --spotlight-instrument flute \
     --background-instrument "acoustic grand" --background 1.0 \
-    --out-dir practice-flute bogoroditse_dievo_arkhangelsky
+    --out-dir practice-flute cheruvimskaya_kastorskij
 ```
 
 With different instruments, `--background 1.0` keeps all voices equally
@@ -1075,7 +1075,7 @@ larger than the house style's 14pt (`church_style_koor.ily`, which includes
 puts both files in `DIR` instead.
 
 ```sh
-tools/koor-variant.py --size 18 bogoroditse_dievo_arkhangelsky
+tools/koor-variant.py --size 18 cheruvimskaya_kastorskij
 tools/koor-variant.py --size 16 FOLDER/NAME_t{1,2,3,4,5,6,7,8}
 qpdf --empty --pages FOLDER/NAME_t?_koor.pdf -- FOLDER/NAME_all_koor.pdf
 ```

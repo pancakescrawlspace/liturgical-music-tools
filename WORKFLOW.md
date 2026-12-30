@@ -217,7 +217,7 @@ under "Videos from a config". It runs the scripts in `tools/` that make
 them, printing each step (`--dry-run` only prints them):
 
 ```sh
-tools/make-videos.py bogoroditse_dievo_arkhangelsky       # both kinds, as its config says
+tools/make-videos.py NAME                                 # both kinds, as its config says
 tools/make-videos.py --only single znamenny/eliczy_znamennyj
 tools/make-videos.py --only set --voice alto NAME
 ```

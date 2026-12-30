@@ -4,7 +4,7 @@ the folder's defaults.toml (if any) and the house sounds in tools/video-defaults
 
 usage: tools/make-videos.py [--only single|set] [--voice VOICE] [--no-export] [--dry-run] NAME [...]
 
-NAME is a score like bogoroditse_dievo_arkhangelsky (or with .mscz), from the
+NAME is a score like cheruvimskaya_kastorskij (or with .mscz), from the
 repository root. Two kinds of video, each made when the config has its section:
 
   [video.single]  NAME.mp4 next to the score (or its out): the whole score, with its own sound
