@@ -46,6 +46,7 @@ def musicxml(sc):
          f'<identification><creator type="composer">{sc.COMPOSER}</creator></identification>',
          '<part-list><score-part id="P1"><part-name print-object="no">Voice</part-name></score-part></part-list><part id="P1">']
     pos = 0
+    cut = False   # the last syllable was held inside a word, which ends there
     for k, meas in enumerate(M):
         total = sum(n[1] for n in meas)
         X.append(f'<measure number="{k + 1}">' + ('<print new-system="yes"/>' if k in sc.NEWSYS else ''))
@@ -79,6 +80,12 @@ def musicxml(sc):
                 s += f'<notations>{nota}</notations>'
             mel_next = nxt is not None and nxt[2] is None and nxt[0] != "r"
             if syl:
+                # a melisma always gets an extender line, which MuseScore draws only on a word's
+                # last syllable: a syllable held inside a word ends it («sme ___ king»)
+                if cut:
+                    sy, cut = {"middle": "begin", "end": "single"}.get(sy, sy), False
+                if mel_next and sy in ("begin", "middle"):
+                    sy, cut = {"begin": "single", "middle": "end"}[sy], True
                 s += (f'<lyric number="1"><syllabic>{sy}</syllabic><text>{syl}</text>'
                       + ('<extend type="start"/>' if mel_next else '') + '</lyric>')
             elif not mel_next:

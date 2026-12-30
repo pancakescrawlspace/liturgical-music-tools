@@ -288,6 +288,26 @@ tools/mscz-lyrics-size.py /tmp/zv/score.mscz 26 12   # in place
 tools/mscz-lyrics-size.py score.mscz 10,26 12 copy.mscz
 ```
 
+## Extender lines for every melisma (`mscz-melisma-lines.py`)
+
+A melisma gets an extender line, never hyphens; hyphens only mark syllable
+breaks. MuseScore draws the line only on a word's last syllable, so a
+syllable held over several notes inside a word shows hyphens up to the next
+syllable. This script ends the word after such a syllable, gives it the line
+to its last note and starts the next syllable as a new word («sme - - king»
+becomes «sme ___ king»), in every staff, voice and verse; notes tied to the
+one before are no melisma. Only those `<Lyrics>` change. It prints each split
+as a line for the repository's `split-words.txt` (see `lyrics.py`); `--check`
+only reports, with exit status 1 if there is a melisma to convert. The
+transcription tools (`satb_scan.py`, `satb_pdf.py`, `ison_score.py`,
+`make-score.py`, `notes_musicxml.py`) write scores this way themselves.
+
+```sh
+tools/mscz-melisma-lines.py --check score.mscz   # report only
+tools/mscz-melisma-lines.py score.mscz           # in place; then rebuild-score.py
+tools/mscz-melisma-lines.py score.mscz copy.mscz
+```
+
 ## A hidden tempo (`mscz-set-tempo.py`)
 
 Puts a hidden tempo marking at the start of a score (replacing one already
@@ -921,7 +941,8 @@ hidden tempo by `"tempo": ["half", 58]`). It writes a score laid out as the
 two-staff scores of the house style: parts Women and Men, two voices a staff,
 the lyrics on the soprano, the source's slurs, ties, accidentals, stress
 marks, headings («Песнь 1-я:») and «rit.», one measure per bar of the source
-and its line breaks. The settings are in `transcription/pdf/NAME.json` (the
+and its line breaks; every melisma with an extender line, a word ending after a
+held syllable (since 2026-12-30). The settings are in `transcription/pdf/NAME.json` (the
 docstring lists them; `style_from` names the score whose style is used, such
 as `cheruvimskaya_kastorskij.mscz`).
 
@@ -1014,7 +1035,9 @@ note text has rests, eighths, dotted notes and breves (the docstring). A negativ
 hold to the bar line, as in print (off by default, for the modules entered
 before it). `METER = (4, 4)` gives a metered source's visible time
 signature instead of the hidden ones of free meter, the first measure an upbeat
-if it is shorter.
+if it is shorter. A slurred syllable gets an extender line, also inside a word,
+which then ends there («sme ___ king», see `mscz-melisma-lines.py`);
+`MELISMA_LINES = False` keeps the hyphens there, as before 2026-12-30.
 
 ```sh
 tools/transcribe-scan/satb_scan.py --read references/FOLDER/scan.pdf --key 2 --overlay /tmp/ov

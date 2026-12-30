@@ -511,19 +511,26 @@ def lyric(m, i):
 
 
 def syllabics(systems):
-    """syllabic per syllable, words running on across systems; a melisma when the next syllable is not on the next note."""
+    """syllabic per syllable, words running on across systems; a melisma when the next syllable is not on the next note.
+    A melisma always gets an extender line, also inside a word: MuseScore draws the line only on
+    a word's last syllable, so the word ends after the held syllable («sme ___ king») and its
+    hyphen there goes. Notes tied to the one before don't make a melisma inside a word."""
     prev_hy = False
     for sy in systems:
         sop = sy["ev"][(0, 0)]
+        tied = {j for st, v, i, j, kind in sy.get("curves", []) if (st, v) == (0, 0) and kind == "tie"}
         lyr = assign_lyrics(sy, lambda *a: None)
         idx = sorted(lyr)
         for n, i in enumerate(idx):
             s = lyr[i]
+            nxt = idx[n + 1] if n + 1 < len(idx) else len(sop)
+            more = [k for k in range(i + 1, nxt) if sop[k]["s"]]   # more notes, rests aside
+            if s["hy"] and any(k not in tied for k in more):
+                s["hy"] = False   # held inside a word: an extender line, the word ended here
             s["syllabic"] = {(False, False): "single", (False, True): "begin",
                              (True, True): "middle", (True, False): "end"}[(prev_hy, s["hy"])]
             prev_hy = s["hy"]
-            nxt = idx[n + 1] if n + 1 < len(idx) else len(sop)
-            s["mel"] = any(sop[k]["s"] for k in range(i + 1, nxt)) and not s["hy"]   # more notes, rests aside
+            s["mel"] = bool(more) and not s["hy"]
         sy["lyr_cache"] = lyr
 
 
