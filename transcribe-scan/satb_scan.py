@@ -35,7 +35,9 @@ numbers], a section break after each of those measures, where the source interru
 with text that isn't transcribed; and
 BRACKET = True for a bracket before the two staves, as in the source; METER = (4, 4) for a
 visible time signature, as in the source (the first measure, if shorter, an upbeat), instead of
-the hidden ones of free meter. The note text has one line
+the hidden ones of free meter; MELISMA_LINES = True for an extender line under every slurred
+syllable, also one inside a word (MuseScore draws hyphens there otherwise, and can't show both:
+the word's hyphen after it goes). The note text has one line
 per measure:
 
     S: c5 c5 (c5 b4) c5 d5 (d5 c5) b4:2 | A: ... | T: ... | B: f2+f3 ...
@@ -419,6 +421,8 @@ def build(mod):
                     if si >= len(sylls):
                         raise SystemExit(f"m{n}: more sung notes than syllables")
                     s = dict(sylls[si])
+                    if e["slur_start"] and s["hy"] and getattr(mod, "MELISMA_LINES", False):
+                        s["hy"] = False   # held inside a word: an extender line, the word ended here
                     s["syllabic"] = {(False, False): "single", (False, True): "begin",
                                      (True, True): "middle", (True, False): "end"}[(prev_hy.get(sv, False), s["hy"])]
                     prev_hy[sv] = s["hy"]
