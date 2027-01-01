@@ -32,7 +32,8 @@ For a score `X`:
 | `X.musicxml` | Its MusicXML export. |
 | `X.ly` | `musicxml2ly` output plus a few hand edits. |
 | `X.pdf` | The engraved score. |
-| `X.toml` | Settings for the PDF and the videos (optional), see README.md. |
+| `X.toml` | Settings for the PDF, the videos and the analysis (optional), see README.md. |
+| `X_analysis.pdf` | The PDF with the harmony under every chord (optional), see README.md. |
 | `X.mp4` | Video (not in git), see "Videos". |
 
 `X_koor.ly`/`.pdf` are a choir print with larger lyrics (`tools/koor-variant.py`).

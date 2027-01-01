@@ -1,0 +1,25 @@
+# How tools/analyse-harmony.py labels the chords, for every score. The [analysis] table of
+# a folder's defaults.toml changes it for that folder, that of NAME.toml for one score.
+# See "The harmony under every chord" in tools/README.md.
+[analysis]
+# The lines under the bottom staff, from the top: "names" (Fm/A♭), "numerals" (vi6), or both.
+lines = ["names", "numerals"]
+
+# Where a passage is in a minor key (see key and keys below), its numerals count
+# "own": from the minor tonic (F minor in a piece in A♭: i), or
+# "relative": from the relative major (F minor in a piece in A♭: vi).
+minor = "own"
+
+# true: a label under every chord; false: only where the chord or its bass changes.
+repeat_labels = true
+
+# The labels' size, in LilyPond's steps from 11 pt (-1 is about 9.8 pt).
+size = -1
+
+# Per score, in NAME.toml, not here:
+# key = "f"                   the key: a capital for major, a small letter for minor
+#                             ("Ab", "f", "F#", "bb"). Left out: the major key of the key
+#                             signature, or its relative minor if the piece ends on that
+#                             chord and it sounds longer than the major tonic's.
+# keys = ["12 f", "20:3 Ab"]  another key from measure 12, and from the 3rd soprano note of
+#                             measure 20 (M:K as in line_breaks_inside)

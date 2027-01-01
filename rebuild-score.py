@@ -119,6 +119,9 @@ repository's root, one [[join]] table per set:
 When any score of a set is rebuilt, its PDF is joined again (with qpdf), in the
 order of the numbers.
 
+A score that has a NAME_analysis.pdf (the harmony under every chord, see
+tools/analyse-harmony.py) gets a new one.
+
 Exit status: 0 done, 1 a note check found differences, 2 a step failed.
 """
 import html, math, os, re, subprocess, sys, tempfile, tomllib
@@ -973,6 +976,12 @@ def main(args):
         try:
             if not rebuild(name):
                 status = max(status, 1)
+            plain_name = re.sub(r"\.mscz$", "", name)
+            if os.path.exists(plain_name + "_analysis.pdf"):
+                r = run(sys.executable, os.path.join(TOOLS, "analyse-harmony.py"), plain_name)
+                print("\n".join("  analysis: " + l.strip() for l in r.stdout.splitlines()[1:]))
+                if r.returncode:
+                    raise Failed("analyse-harmony.py failed " + (r.stderr.strip().splitlines() or [""])[-1])
             for i, (pattern, numbers, _) in enumerate(joins):
                 alts = "|".join(re.escape(str(n)) for n in numbers)
                 if re.fullmatch(r"(\./)?" + re.escape(pattern).replace(r"\{\}", f"(?:{alts})") + r"(\.mscz)?", name):

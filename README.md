@@ -407,6 +407,52 @@ count", which the script does in one go.
 score; `rebuild-score.py` hides those warnings, since the notes come out
 right (the note check confirms it).
 
+## The harmony under every chord (`analyse-harmony.py`)
+
+Makes `NAME_analysis.pdf`: the score's PDF with two lines of labels below the
+bottom staff, chord names (`Fm/A♭`) and Roman numerals (`vi6`). For getting to
+know the harmony, and for finding transcription mistakes.
+
+```sh
+tools/analyse-harmony.py cheruvimskaya_kastorskij        # the PDF and a report
+tools/analyse-harmony.py --report cheruvimskaya_kastorskij   # the report only
+```
+
+It reads the chords from `NAME.musicxml` and puts the labels into a copy of
+`NAME.ly`; the score's own files are not changed. `rebuild-score.py` renews a
+`NAME_analysis.pdf` that is already there. Every moment a note begins gives a
+chord, of everything that sounds then, so passing notes get labels too.
+Chords are named by the notes as spelled. What is no triad or seventh chord gets
+a question mark, in orange, or in red if one letter occurs in two forms (C and
+C♯), which is probably a mistake; the report gives their notes. A wrong note that makes another
+ordinary chord is not marked.
+
+The settings are in an `[analysis]` table: the house's in
+`analysis-defaults.toml`, which explains them, then the folder's `defaults.toml`,
+then `NAME.toml`, each on top of the one before:
+
+```toml
+[analysis]
+lines = ["names", "numerals"]   # or one of them
+minor = "own"                   # minor passages from their own tonic (i), or "relative" (vi)
+repeat_labels = true            # false: only where the chord changes
+key = "f"                       # NAME.toml only: F minor (a capital is major)
+keys = ["12 Ab", "20:3 f"]      # another key from m12, and from m20's 3rd soprano note
+```
+
+Without `key`, it is the major key of the key signature, or its relative minor
+if the piece ends on that chord and it sounds longer than the major tonic's. The
+report says «check» when the last chord isn't the tonic.
+
+The page breaks and `page_count` of the original are dropped, since the systems
+are taller. The systems stay those of the original; where the labels make a line
+too long for the page, the whole score is made smaller until it fits (the tool
+says so; it measures the PDF with `mutool`). LilyPond checks at every barline that the labels are in step with the notes; if
+not, the tool fails. Not supported: a score with `breves_like_halves`.
+
+Checked on 2027-01-01 against music21 on 77 scores: the same notes in all 10,002
+chords compared.
+
 ## Checking the PDF against the score (`check-pdf-notes.py`)
 
 Checks that a LilyPond PDF shows the same notes as the `.mscz` it came from,
